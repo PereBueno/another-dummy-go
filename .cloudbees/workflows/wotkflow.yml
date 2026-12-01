@@ -11,10 +11,9 @@ permissions:
   id-token: write
 jobs:
   register-artifact:
-    uses: cloudbees.io/register-build-artifact@v1.0.6
-    vars: inherit
-    secrets: inherit
-    with:
-      name: dummy-go-gha
-      version: 0.0.1
-      url: https://example.test/dummy-go-gha/0.0.1/dummy-go-gha
+    steps:
+    - name: Dummy wait
+      uses: docker://alpine:3.20.2
+      run: |
+        echo "Waiting for 15 seconds..."
+        sleep 15
